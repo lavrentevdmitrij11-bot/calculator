@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="Современный научный калькулятор с историей вычислений.">
+  <title>Calc — научный калькулятор</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Calc — главная"><span class="brand-mark">∑</span><span>calc<span class="brand-dot">.</span></span></a>
+      <div class="topbar-right">
+        <span class="live-indicator">READY</span>
+        <button class="icon-button" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">◐</button>
+      </div>
+    </header>
+
+    <section class="workspace" aria-label="Калькулятор">
+      <div class="calculator panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">PRECISION TOOL</p><h1>Калькулятор</h1></div>
+          <div class="mode-switch" role="group" aria-label="Режим углов">
+            <button class="mode-button active" data-angle="DEG">DEG</button>
+            <button class="mode-button" data-angle="RAD">RAD</button>
+          </div>
+        </div>
+
+        <div class="display" aria-live="polite">
+          <div class="expression-line" id="expression">0</div>
+          <div class="result-line" id="result">0</div>
+          <div class="display-footer"><span id="status">Введите выражение</span><span>↵ = вычислить</span></div>
+        </div>
+
+        <div class="keypad" id="keypad">
+          <button class="key function" data-action="clear">AC</button>
+          <button class="key function" data-action="delete">⌫</button>
+          <button class="key function" data-value="(">(</button>
+          <button class="key function" data-value=")">)</button>
+          <button class="key operator" data-value="÷">÷</button>
+
+          <button class="key function small" data-value="sin(">sin</button>
+          <button class="key function small" data-value="cos(">cos</button>
+          <button class="key function small" data-value="tan(">tan</button>
+          <button class="key function small" data-value="√(">√</button>
+          <button class="key operator" data-value="×">×</button>
+
+          <button class="key" data-value="7">7</button>
+          <button class="key" data-value="8">8</button>
+          <button class="key" data-value="9">9</button>
+          <button class="key function small" data-value="log(">log</button>
+          <button class="key operator" data-value="−">−</button>
+
+          <button class="key" data-value="4">4</button>
+          <button class="key" data-value="5">5</button>
+          <button class="key" data-value="6">6</button>
+          <button class="key function small" data-value="ln(">ln</button>
+          <button class="key operator" data-value="+">+</button>
+
+          <button class="key" data-value="1">1</button>
+          <button class="key" data-value="2">2</button>
+          <button class="key" data-value="3">3</button>
+          <button class="key function small" data-value="^2">x²</button>
+          <button class="key function small" data-value="^">xʸ</button>
+
+          <button class="key function" data-value="π">π</button>
+          <button class="key" data-value="0">0</button>
+          <button class="key" data-value=".">.</button>
+          <button class="key function small" data-value="e">e</button>
+          <button class="key equals" data-action="equals">=</button>
+        </div>
+        <p class="keyboard-hint">Можно вводить выражения с клавиатуры</p>
+      </div>
+
+      <aside class="history panel">
+        <div class="history-heading"><div><p class="eyebrow">YOUR SESSION</p><h2>История</h2></div><button id="clearHistory" class="text-button">Очистить</button></div>
+        <div id="historyList" class="history-list"><div class="empty-state"><span class="empty-icon">↗</span><p>Здесь появятся<br>твои вычисления</p></div></div>
+        <div class="history-footer"><span class="history-dot"></span> История хранится в этом браузере</div>
+      </aside>
+    </section>
+    <footer class="footer"><span>CALC / SCIENTIFIC</span><span>Сделано для точных вычислений</span><span>v1.0</span></footer>
+  </main>
+</body>
+</html>
